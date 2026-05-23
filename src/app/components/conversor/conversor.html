@@ -1,0 +1,97 @@
+<section class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">
+            <i class="bi bi-currency-exchange me-2"></i>Conversor de Divisas
+          </h4>
+        </div>
+        <div class="card-body">
+
+          @if (cargandoMonedas) {
+            <div class="text-center py-3">
+              <div class="spinner-border text-primary spinner-border-sm"></div>
+              <span class="ms-2 small">Cargando monedas...</span>
+            </div>
+          }
+
+          @if (!cargandoMonedas) {
+            <!-- Cantidad -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Cantidad</label>
+              <input
+                type="number"
+                class="form-control"
+                placeholder="Ingresá el monto"
+                [(ngModel)]="cantidad"
+                min="0">
+            </div>
+
+            <!-- Moneda origen -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">De</label>
+              <select class="form-select" [(ngModel)]="monedaOrigen">
+                @for (m of monedas; track m.code) {
+                  <option [value]="m.code">{{ m.name }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Botón intercambiar -->
+            <div class="text-center mb-3">
+              <button class="btn btn-outline-secondary btn-sm" (click)="intercambiar()">
+                <i class="bi bi-arrow-down-up me-1"></i>Intercambiar
+              </button>
+            </div>
+
+            <!-- Moneda destino -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">A</label>
+              <select class="form-select" [(ngModel)]="monedaDestino">
+                @for (m of monedas; track m.code) {
+                  <option [value]="m.code">{{ m.name }}</option>
+                }
+              </select>
+            </div>
+
+            @if (error) {
+              <div class="alert alert-danger py-2 small">{{ error }}</div>
+            }
+
+            <!-- Botón convertir -->
+            <div class="d-grid">
+              <button class="btn btn-primary" (click)="convertir()" [disabled]="cargando">
+                @if (cargando) {
+                  <span class="spinner-border spinner-border-sm me-2"></span>
+                }
+                @if (!cargando) {
+                  <i class="bi bi-arrow-right me-2"></i>
+                }
+                Convertir
+              </button>
+            </div>
+
+            <!-- Resultado -->
+            @if (resultado !== null) {
+              <div class="mt-4 p-3 bg-light rounded text-center">
+                <p class="text-muted small mb-1">Resultado</p>
+                <h3 class="fw-bold text-success">
+                  {{ resultado | number:'1.2-4' }} {{ monedaDestino }}
+                </h3>
+                @if (tasa) {
+                  <p class="text-muted small mb-0">
+                    1 {{ monedaOrigen }} = {{ tasa | number:'1.2-4' }} {{ monedaDestino }}
+                  </p>
+                }
+              </div>
+            }
+          }
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

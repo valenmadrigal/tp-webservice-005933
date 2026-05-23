@@ -1,0 +1,73 @@
+<section class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+
+      <div class="card shadow">
+        <div class="card-header bg-dark text-white text-center">
+          <h4 class="mb-0">
+            <i class="bi bi-megaphone me-2"></i>Texto a Audio
+          </h4>
+        </div>
+        <div class="card-body">
+
+          <!-- Texto -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Texto a convertir</label>
+            <textarea
+              class="form-control"
+              rows="5"
+              placeholder="Escribí el texto que querés escuchar..."
+              [(ngModel)]="texto"
+              maxlength="1000">
+            </textarea>
+            <div class="form-text">{{ texto.length }}/1000 caracteres</div>
+          </div>
+
+          <!-- Voz -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Voz</label>
+            <select class="form-select" [(ngModel)]="vozSeleccionada">
+              @for (v of voces; track v.id) {
+                <option [value]="v.id">{{ v.nombre }}</option>
+              }
+            </select>
+          </div>
+
+          @if (error) {
+            <div class="alert alert-danger py-2 small">{{ error }}</div>
+          }
+
+          <!-- Botón -->
+          <div class="d-grid mb-4">
+            <button class="btn btn-dark" (click)="convertir()" [disabled]="cargando || !texto.trim()">
+              @if (cargando) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              @if (!cargando) {
+                <i class="bi bi-volume-up me-2"></i>
+              }
+              Generar Audio
+            </button>
+          </div>
+
+          <!-- Reproductor -->
+          @if (audioUrl) {
+            <div class="text-center">
+              <p class="text-success fw-semibold mb-2">
+                <i class="bi bi-check-circle me-1"></i>¡Audio generado!
+              </p>
+              <audio controls [src]="audioUrl" class="w-100">
+                Tu navegador no soporta el elemento de audio.
+              </audio>
+              <a [href]="audioUrl" download="audio-generado.mp3" class="btn btn-outline-secondary btn-sm mt-2">
+                <i class="bi bi-download me-1"></i>Descargar MP3
+              </a>
+            </div>
+          }
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

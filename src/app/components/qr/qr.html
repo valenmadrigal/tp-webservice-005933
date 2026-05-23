@@ -1,0 +1,108 @@
+<section class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow">
+        <div class="card-header bg-danger text-white text-center">
+          <h4 class="mb-0">
+            <i class="bi bi-shield-fill me-2"></i>Buscador de Superhéroes
+          </h4>
+        </div>
+        <div class="card-body">
+
+          <!-- Buscador -->
+          <div class="input-group mb-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Ej: Spider-Man, Batman, Thor..."
+              [(ngModel)]="nombre"
+              (keyup.enter)="buscar()">
+            <button class="btn btn-danger" (click)="buscar()" [disabled]="cargando">
+              @if (cargando) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              @if (!cargando) {
+                <i class="bi bi-search me-1"></i>
+              }
+              Buscar
+            </button>
+          </div>
+
+          @if (error) {
+            <div class="alert alert-danger py-2">{{ error }}</div>
+          }
+
+          <!-- Resultado -->
+          @if (heroe) {
+            <div class="row">
+              <!-- Imagen -->
+              <div class="col-md-4 text-center mb-3">
+                <img
+                  [src]="heroe.image?.url"
+                  [alt]="heroe.name"
+                  class="img-fluid rounded shadow"
+                  style="max-height: 300px; object-fit: cover;"
+                  onerror="this.src='https://via.placeholder.com/300?text=Sin+imagen'">
+                <h4 class="fw-bold mt-3">{{ heroe.name }}</h4>
+                <span class="badge bg-secondary">{{ heroe.biography?.publisher }}</span>
+              </div>
+
+              <!-- Info -->
+              <div class="col-md-8">
+
+                <!-- Estadísticas -->
+                <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart me-2"></i>Estadísticas</h5>
+                <div class="row row-cols-2 g-2 mb-4">
+                  @for (stat of [
+                    {label: 'Inteligencia', valor: heroe.powerstats?.intelligence},
+                    {label: 'Fuerza', valor: heroe.powerstats?.strength},
+                    {label: 'Velocidad', valor: heroe.powerstats?.speed},
+                    {label: 'Durabilidad', valor: heroe.powerstats?.durability},
+                    {label: 'Poder', valor: heroe.powerstats?.power},
+                    {label: 'Combate', valor: heroe.powerstats?.combat}
+                  ]; track stat.label) {
+                    <div class="col">
+                      <small class="text-muted">{{ stat.label }}</small>
+                      <div class="progress" style="height: 8px;">
+                        <div
+                          class="progress-bar bg-danger"
+                          [style.width.%]="stat.valor">
+                        </div>
+                      </div>
+                      <small class="fw-semibold">{{ stat.valor }}</small>
+                    </div>
+                  }
+                </div>
+
+                <!-- Biografía -->
+                <h5 class="fw-bold mb-2"><i class="bi bi-person me-2"></i>Biografía</h5>
+                <table class="table table-sm table-bordered small">
+                  <tr>
+                    <th>Nombre real</th>
+                    <td>{{ heroe.biography?.['full-name'] || 'Desconocido' }}</td>
+                  </tr>
+                  <tr>
+                    <th>Alter ego</th>
+                    <td>{{ heroe.biography?.['alter-egos'] || 'Ninguno' }}</td>
+                  </tr>
+                  <tr>
+                    <th>Alineación</th>
+                    <td>{{ heroe.biography?.alignment }}</td>
+                  </tr>
+                  <tr>
+                    <th>Lugar de nacimiento</th>
+                    <td>{{ heroe.biography?.['place-of-birth'] || 'Desconocido' }}</td>
+                  </tr>
+                </table>
+
+              </div>
+            </div>
+          }
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
